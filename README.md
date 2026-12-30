@@ -246,6 +246,43 @@ The ultimate goal is to develop a reliable Machine Learning model capable of est
 
 The project also explores how data preprocessing, feature engineering, and different regression algorithms influence prediction accuracy.
 
+Linear regrssion model shows the following results: 
+
+ Regression Metrics Summary:
+                    Metric         Value
+0      Mean Absolute Error  1.894650e+09
+1       Mean Squared Error  2.877140e+22
+2  Root Mean Squared Error  1.696214e+11
+3                R-squared -1.290692e+15
+
+ Creating prediction analysis DataFrame...
+
+Prediction example:
+      actual_price  predicted_price  error  absolute_error
+6438          2500             2532    -32              32
+318          11950            13946  -1996            1996
+1882          5500             6473   -973             973
+5166          7800             8128   -328             328
+4962          8800             7880    920             920
+3497          5050             5984   -934             934
+6758         12999            10920   2079            2079
+3475          4700             5008   -308             308
+5841         14375            14012    363             363
+2423          1100             1048     52              52
+
+Largest Errors:
+      actual_price  predicted_price           error  absolute_error
+5717         13200   15185611556504 -15185611543304  15185611543304
+6128           475            14254          -13779           13779
+2463         13999             4501            9498            9498
+621          20900            12662            8238            8238
+265          21200            13202            7998            7998
+1139         21500            13892            7608            7608
+6049         18500            11202            7298            7298
+3342         20800            13562            7238            7238
+3338         18900            11666            7234            7234
+1849         20500            13301            7199            7199
+
 ### **Several models explored**
 
  **Model Performance Comparison** section containing a table:
