@@ -123,11 +123,12 @@ The project focuses on regression algorithms because the objective is to predict
 Models considered for experimentation include:
 
 - Linear Regression
-- Random Forest Regressor
-- Gradient Boosting Regressor
-- HistGradientBoosting Regressor
-- CatBoost Regressor
+- Random Forest Regression
+- Gradient Boosting Regression
+- Decision Tree Regression
 
+
+  
 Linear Regression serves as a baseline model against which more advanced regression algorithms can be compared.
 
 ## Model Evaluation
@@ -202,40 +203,41 @@ If additional regression algorithms are used, install their respective packages.
 
 1. Open the project in Jupyter Notebook or Google Colab.
 2. Load the car dataset.
-3. Perform data exploration and preprocessing.
-4. Apply feature engineering.
+3. Perform data exploration and preprocessing. clean_data.py  data_processing.py
+4. Apply feature engineering. build_features.py
 5. Split the dataset into training and testing sets.
-6. Train the regression models.
-7. Evaluate and compare model performance.
-8. Generate predictions and analyze prediction errors.
+6. Train the regression models. train_model.py
+7. Evaluate and compare model performance. evaluate_model.py
+8. Generate predictions and analyze prediction errors. model_predictions.py
 
 ## Project Structure
 
-A suggested project organization:
+A project organization:
 
 ```
-car-price-prediction/
+predict_car_prices/
 │
 ├── data/
+|.  |-- cars_cleaned_with_features.csv
+│   ├── cars_cleaned.csv
 │   └── cars.csv
 │
 ├── notebooks/
-│   ├── 01_data_exploration.ipynb
-│   ├── 02_data_preprocessing.ipynb
-│   ├── 03_feature_engineering.ipynb
-│   └── 04_model_training_evaluation.ipynb
+│   └── analyze_dataset_cars.ipynb
 │
 ├── models/
-│   └── car_price_model.pkl
+│   └── linear_regression_model.joblib
 │
 ├── src/
-│   ├── preprocessing.py
-│   ├── feature_engineering.py
-│   ├── train_model.py
-│   └── predict_price.py
+|.  |-- build_features.py
+│   ├── clean_data.py
+│   ├── data_processing.py
+|.  |-- evaluate_model.py
+│   ├── make_predictions.py
+│   ├── model_comparison.py
+│   └── train_model.py
 │
-├── README.md
-└── requirements.txt
+└── ├── README.md
 ```
 
 ## Project Goal
@@ -244,15 +246,13 @@ The ultimate goal is to develop a reliable Machine Learning model capable of est
 
 The project also explores how data preprocessing, feature engineering, and different regression algorithms influence prediction accuracy.
 
-### **A suggestion for the next step**
+### **Several models explored**
 
-I would eventually add a **Model Performance Comparison** section containing a table like this:
+ **Model Performance Comparison** section containing a table:
 
-| Model             | MAE (USD) | RMSE (USD) | R²  |
-| ----------------- | --------- | ---------- | --- |
-| Linear Regression | TBD       | TBD        | TBD |
-| Random Forest     | TBD       | TBD        | TBD |
-| Gradient Boosting | TBD       | TBD        | TBD |
-| CatBoost          | TBD       | TBD        | TBD |
-
-This will make the README more informative and demonstrate the results of your experiments.
+ Model Comparison Results:
+               model           mae           mse          rmse            r2
+2      Random Forest  8.208663e+02  1.392495e+06  1.180040e+03  9.375323e-01
+1      Decision Tree  1.081342e+03  2.448513e+06  1.564773e+03  8.901591e-01
+3  Gradient Boosting  1.113214e+03  2.381294e+06  1.543144e+03  8.931746e-01
+0  Linear Regression  1.894650e+09  2.877140e+22  1.696214e+11 -1.290692e+15
